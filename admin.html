@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — FAA DIGITAL</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <main class="admin-shell">
+    <section class="login-card" id="loginPanel">
+      <a href="index.html" class="admin-brand">FAA <span>DIGITAL</span></a>
+      <div class="login-label">AREA TERBATAS</div>
+      <h1>Selamat datang.</h1>
+      <p>Masuk menggunakan akun admin yang sudah dibuat.</p>
+
+      <form id="loginForm">
+        <label for="email">Email admin</label>
+        <input id="email" type="email" required autocomplete="username" placeholder="admin@email.com">
+
+        <label for="password">Kata sandi</label>
+        <input id="password" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi">
+
+        <button type="submit" id="loginButton">Masuk ke Dashboard</button>
+        <p id="loginError" class="error-message"></p>
+      </form>
+      <a href="index.html" class="back-link">← Kembali ke website</a>
+    </section>
+
+    <section class="dashboard" id="dashboardPanel" hidden>
+      <aside class="sidebar">
+        <a href="index.html" class="admin-brand">FAA <span>DIGITAL</span></a>
+        <p class="sidebar-caption">PENGELOLAAN WEBSITE</p>
+        <button class="side-link active" data-tab="overview">▦ Ringkasan</button>
+        <button class="side-link" data-tab="projects">▧ Portofolio</button>
+        <button class="side-link" data-tab="messages">✉ Pesan Masuk</button>
+        <button id="logoutButton" class="logout-button">Keluar ↗</button>
+      </aside>
+
+      <div class="dashboard-main">
+        <header class="dashboard-header">
+          <div><span class="login-label">PANEL ADMIN</span><h1>Dashboard</h1></div>
+          <span class="admin-status">● Admin aktif</span>
+        </header>
+
+        <section class="tab-panel" id="overviewPanel">
+          <div class="welcome-card">
+            <div><span class="login-label">FAA DIGITAL</span><h2>Kelola website kamu.</h2><p>Periksa pesan calon pelanggan dan perbarui portofolio.</p></div>
+            <span class="welcome-symbol">F.</span>
+          </div>
+          <div class="stat-grid">
+            <article class="stat-card"><span>Total portofolio</span><strong id="projectCount">0</strong></article>
+            <article class="stat-card"><span>Pesan masuk</span><strong id="messageCount">0</strong></article>
+          </div>
+          <p class="admin-note">Gunakan dashboard ini untuk mengelola konten website. Data tersimpan di Firebase.</p>
+        </section>
+
+        <section class="tab-panel" id="projectsPanel" hidden>
+          <div class="panel-heading"><div><span class="login-label">KARYA WEBSITE</span><h2>Kelola portofolio</h2></div></div>
+          <form id="projectForm" class="admin-form">
+            <h3>Tambah proyek</h3>
+            <label>Nama proyek</label>
+            <input id="projectTitle" required maxlength="80" placeholder="Contoh: Website Profil Toko">
+            <label>Kategori</label>
+            <input id="projectCategory" required maxlength="50" placeholder="Contoh: Website Bisnis">
+            <label>URL gambar</label>
+            <input id="projectImage" type="url" required placeholder="https://...">
+            <label>URL website proyek (opsional)</label>
+            <input id="projectLink" type="url" placeholder="https://...">
+            <label>Deskripsi</label>
+            <textarea id="projectDescription" required maxlength="300" rows="3" placeholder="Jelaskan proyek ini..."></textarea>
+            <button type="submit" id="projectSubmit">Simpan proyek</button>
+            <p id="projectStatus" class="form-status"></p>
+          </form>
+          <div id="projectList" class="admin-list"></div>
+        </section>
+
+        <section class="tab-panel" id="messagesPanel" hidden>
+          <div class="panel-heading"><div><span class="login-label">KONTAK PELANGGAN</span><h2>Pesan masuk</h2></div></div>
+          <div id="messageList" class="admin-list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
